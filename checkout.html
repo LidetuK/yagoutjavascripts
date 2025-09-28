@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Yagout eCommerce</title>
+
+  <!--
+    - favicon
+  -->
+  <link rel="shortcut icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTj9TlaiAlKdEx-kROMoIrOH0Oe0oJpMjHu7g&s" type="image/x-icon">
+
+  <!--
+    - custom css link
+  -->
+  <link rel="stylesheet" href="./assets/css/style-prefix.css">
+  <link rel="stylesheet" href="./assets/css/checkout.css">
+
+  <!--
+    - google font link
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+</head>
+
+<body class="checkout-page">
+
+  <!--
+    - HEADER
+  -->
+
+  <header>
+
+    <div class="header-top">
+
+      <div class="container">
+
+        <ul class="header-social-container">
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-facebook"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-twitter"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-linkedin"></ion-icon>
+            </a>
+          </li>
+
+        </ul>
+
+        <div class="header-alert-news">
+          <p>
+            <b>Free Shipping</b>
+            This Week Order Over - $55
+          </p>
+        </div>
+
+        <div class="header-top-actions">
+
+          <select name="currency">
+
+            <option value="usd">USD &dollar;</option>
+            <option value="eur">EUR &euro;</option>
+
+          </select>
+
+          <select name="language">
+
+            <option value="en-US">English</option>
+            <option value="es-ES">Espa&ntilde;ol</option>
+            <option value="fr">Fran&ccedil;ais</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="header-main">
+
+      <div class="container">
+
+        <a href="index.html" class="header-logo">
+          <img src="./assets/images/logo/logo.svg" alt="Yagout" width="120" height="36">
+        </a>
+
+        <div class="header-search-container">
+
+          <input type="search" name="search" class="search-field" placeholder="Enter your product name...">
+
+          <button class="search-btn">
+            <ion-icon name="search-outline"></ion-icon>
+          </button>
+
+        </div>
+
+        <div class="header-user-actions">
+
+          <button class="action-btn">
+            <ion-icon name="person-outline"></ion-icon>
+          </button>
+
+          <button class="action-btn">
+            <ion-icon name="heart-outline"></ion-icon>
+            <span class="count">0</span>
+          </button>
+
+          <button class="action-btn" data-cart-btn>
+            <ion-icon name="bag-handle-outline"></ion-icon>
+            <span class="count cart-count">0</span>
+          </button>
+          
+          <button class="checkout-btn-header" id="checkout-btn-header" style="display: none;">
+            Proceed to Checkout
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!--
+    - MAIN
+  -->
+
+  <main>
+
+    <!--
+      - CHECKOUT SECTION
+    -->
+
+    <section class="checkout-section">
+
+      <div class="container">
+
+        <div class="checkout-container">
+
+          <div class="checkout-form-container">
+
+            <h2 class="checkout-title">Checkout</h2>
+
+            <form class="checkout-form" id="paymentForm">
+
+              <!-- Customer Information -->
+              <div class="form-section">
+                <h3 class="form-section-title">Customer Information</h3>
+                
+                <div class="form-group">
+                  <label for="customer_name">Customer Name *</label>
+                  <input type="text" id="customer_name" name="customer_name" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="email_id">Email Address *</label>
+                  <input type="email" id="email_id" name="email_id" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="mobile_no">Mobile Number *</label>
+                  <input type="text" id="mobile_no" name="mobile_no" required>
+                </div>
+              </div>
+
+              <!-- Billing Address -->
+              <div class="form-section">
+                <h3 class="form-section-title">Billing Address</h3>
+                
+                <div class="form-group">
+                  <label for="bill_address">Billing Address *</label>
+                  <input type="text" id="bill_address" name="bill_address" required>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="bill_city">City *</label>
+                    <input type="text" id="bill_city" name="bill_city" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="bill_state">State *</label>
+                    <input type="text" id="bill_state" name="bill_state" required>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="bill_country">Country *</label>
+                    <select id="bill_country" name="bill_country" required>
+                      <option value="ET">Ethiopia</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="bill_zip">ZIP Code *</label>
+                    <input type="text" id="bill_zip" name="bill_zip" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Shipping Address (Optional) -->
+              <div class="form-section">
+                <h3 class="form-section-title">Shipping Address (Optional)</h3>
+                
+                <div class="form-group">
+                  <label for="ship_address">Shipping Address</label>
+                  <input type="text" id="ship_address" name="ship_address">
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="ship_city">Shipping City</label>
+                    <input type="text" id="ship_city" name="ship_city">
+                  </div>
+                  <div class="form-group">
+                    <label for="ship_state">Shipping State</label>
+                    <input type="text" id="ship_state" name="ship_state">
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="ship_country">Shipping Country</label>
+                    <select id="ship_country" name="ship_country">
+                      <option value="ET">Ethiopia</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="ship_zip">Shipping ZIP</label>
+                    <input type="text" id="ship_zip" name="ship_zip">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Payment Gateway Selection -->
+              <div class="form-section">
+                <h3 class="form-section-title">Payment Method</h3>
+                
+                <div class="form-group">
+                  <label for="wallet_type">Payment Method *</label>
+                  <select id="wallet_type" name="wallet_type" required>
+                    <option value="telebirr">Telebirr</option>
+                    <option value="cbe">CBE</option>
+                    <option value="awash">Awash Bank</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Hidden Fields for Payment Gateway -->
+              <input type="hidden" name="pg_id" value="67ee846571e740418d688c3f">
+              <input type="hidden" name="paymode" value="WA">
+              <input type="hidden" name="scheme_id" value="7">
+              <input type="hidden" name="order_no" id="order_no">
+              <input type="hidden" name="amount" id="amount" value="1.00">
+              <input type="hidden" name="item_count" id="item_count" value="1">
+              <input type="hidden" name="item_category" value="General">
+
+              <button type="submit" class="place-order-btn">Pay Now</button>
+
+            </form>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="loading-container" style="display: none;">
+              <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Processing payment...</p>
+              </div>
+            </div>
+
+            <!-- Error/Success Messages -->
+            <div id="messageContainer" class="message-container"></div>
+
+          </div>
+
+          <div class="order-summary-container">
+
+            <div class="order-summary">
+
+              <h3 class="order-summary-title">Order Summary</h3>
+
+              <div class="order-items" id="order-items">
+                <!-- Order items will be populated here -->
+              </div>
+
+              <div class="order-totals">
+
+                <div class="total-row">
+                  <span>Subtotal:</span>
+                  <span id="subtotal">0 birr</span>
+                </div>
+
+                <div class="total-row">
+                  <span>Shipping:</span>
+                  <span id="shipping">0 birr</span>
+                </div>
+
+                <div class="total-row">
+                  <span>Tax:</span>
+                  <span id="tax">0 birr</span>
+                </div>
+
+                <div class="total-row total-final">
+                  <span>Total:</span>
+                  <span id="total">0 birr</span>
+                </div>
+
+              </div>
+
+              <div class="security-badges">
+                <div class="security-badge">
+                  <ion-icon name="shield-checkmark-outline"></ion-icon>
+                  <span>Secure Payment</span>
+                </div>
+                <div class="security-badge">
+                  <ion-icon name="lock-closed-outline"></ion-icon>
+                  <span>SSL Encrypted</span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!--
+    - FOOTER
+  -->
+
+  <footer class="footer">
+
+    <div class="footer-bottom">
+
+      <div class="container">
+
+        <p class="copyright">
+          Copyright 2025 <a href="#" class="copyright-link">Yagout/a>. All Rights Reserved.
+        </p>
+
+        <img src="./assets/images/payment.png" alt="payment method" class="payment-img">
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!--
+    - custom js link
+  -->
+  <script src="./assets/js/script.js"></script>
+  <!-- CryptoJS for fallback encryption -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <script>
+    // YagoutPay Direct API Integration - Pure JavaScript
+    // Configuration
+    const MERCHANT_ID = '202508080001';
+    const ENCRYPTION_KEY = 'IG3CNW5uNrUO2mU2htUOWb9rgXCF7XMAXmL63d7wNZo='; // Base64 encoded
+    const IV = '0123456789abcdef'; // Fixed 16-byte IV
+    const YAGOUTPAY_API_URL = 'https://uatcheckout.yagoutpay.com/ms-transaction-core-1-0/apiRedirection/apiIntegration';
+    
+    /**
+     * Decode Base64 string to Uint8Array
+     */
+    function base64ToUint8Array(base64) {
+        const binaryString = atob(base64);
+        const bytes = new Uint8Array(binaryString.length);
+        for (let i = 0; i < binaryString.length; i++) {
+            bytes[i] = binaryString.charCodeAt(i);
+        }
+        return bytes;
+    }
+    
+    // Generate unique order ID on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('order_no').value = 'JS_ORDER_' + Date.now();
+      
+      // Load cart items and update order summary
+      loadCartItems();
+    });
+    
+    // Handle form submission
+    document.getElementById('paymentForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      try {
+        // Show loading spinner
+        showLoading(true);
+        hideMessage();
+        
+        // Collect form data
+        const orderData = collectFormData();
+        
+        // Step 1: Build payment data
+        const paymentData = buildPaymentData(orderData);
+        console.log('Payment data:', paymentData);
+        
+        // Step 2: Encrypt the data
+        const encryptedData = await encryptPaymentData(paymentData);
+        console.log('Encrypted data length:', encryptedData.length);
+        
+        // Step 3: Prepare request for YagoutPay API
+        const requestData = {
+          merchantId: MERCHANT_ID,
+          merchantRequest: encryptedData
+        };
+        
+        // Step 4: Call YagoutPay API directly
+        const result = await callYagoutPayAPI(requestData);
+        
+        // Step 5: Handle response
+        handlePaymentResponse(result);
+        
+      } catch (error) {
+        console.error('Payment error:', error);
+        showMessage('Payment processing error: ' + error.message, 'error');
+      } finally {
+        showLoading(false);
+      }
+    });
+    
+    /**
+     * Load cart items from localStorage and display in order summary
+     */
+    function loadCartItems() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const orderItemsContainer = document.getElementById('order-items');
+      const subtotalElement = document.getElementById('subtotal');
+      const totalElement = document.getElementById('total');
+      const amountInput = document.getElementById('amount');
+      const itemCountInput = document.getElementById('item_count');
+      
+      if (cart.length === 0) {
+        orderItemsContainer.innerHTML = '<p>No items in cart</p>';
+        subtotalElement.textContent = '0 birr';
+        totalElement.textContent = '0 birr';
+        amountInput.value = '0.00';
+        itemCountInput.value = '0';
+        return;
+      }
+      
+      let total = 0;
+      let itemCount = 0;
+      let itemsHtml = '';
+      
+      cart.forEach(item => {
+        const itemTotal = parseFloat(item.price) * item.quantity;
+        total += itemTotal;
+        itemCount += item.quantity;
+        
+        itemsHtml += `
+          <div class="order-item">
+            <div class="item-info">
+              <span class="item-name">${item.name}</span>
+              <span class="item-quantity">Qty: ${item.quantity}</span>
+            </div>
+            <span class="item-price">${itemTotal} birr</span>
+          </div>
+        `;
+      });
+      
+      orderItemsContainer.innerHTML = itemsHtml;
+      subtotalElement.textContent = `${total} birr`;
+      totalElement.textContent = `${total} birr`;
+      amountInput.value = total.toFixed(2);
+      itemCountInput.value = itemCount;
+    }
+    
+    /**
+     * Collect form data
+     */
+    function collectFormData() {
+      return {
+        order_no: document.getElementById('order_no').value,
+        amount: document.getElementById('amount').value,
+        customer_name: document.getElementById('customer_name').value,
+        email_id: document.getElementById('email_id').value,
+        mobile_no: document.getElementById('mobile_no').value,
+        bill_address: document.getElementById('bill_address').value,
+        bill_city: document.getElementById('bill_city').value,
+        bill_state: document.getElementById('bill_state').value,
+        bill_country: document.getElementById('bill_country').value,
+        bill_zip: document.getElementById('bill_zip').value,
+        ship_address: document.getElementById('ship_address').value,
+        ship_city: document.getElementById('ship_city').value,
+        ship_state: document.getElementById('ship_state').value,
+        ship_country: document.getElementById('ship_country').value,
+        ship_zip: document.getElementById('ship_zip').value,
+        pg_id: document.querySelector('input[name="pg_id"]').value,
+        paymode: document.querySelector('input[name="paymode"]').value,
+        scheme_id: document.querySelector('input[name="scheme_id"]').value,
+        wallet_type: document.getElementById('wallet_type').value,
+        item_count: document.getElementById('item_count').value,
+        item_category: document.querySelector('input[name="item_category"]').value
+      };
+    }
+    
+    /**
+     * Build payment data structure exactly as expected by YagoutPay API
+     */
+    function buildPaymentData(orderData) {
+      return {
+        card_details: {
+          cardNumber: "",
+          expiryMonth: "",
+          expiryYear: "",
+          cvv: "",
+          cardName: ""
+        },
+        other_details: {
+          udf1: "",
+          udf2: "",
+          udf3: "",
+          udf4: "",
+          udf5: "",
+          udf6: "",
+          udf7: ""
+        },
+        ship_details: {
+          shipAddress: orderData.ship_address || "",
+          shipCity: orderData.ship_city || "",
+          shipState: orderData.ship_state || "",
+          shipCountry: orderData.ship_country || "",
+          shipZip: orderData.ship_zip || "",
+          shipDays: "",
+          addressCount: ""
+        },
+        txn_details: {
+          agId: "yagout",
+          meId: MERCHANT_ID,
+          orderNo: orderData.order_no,
+          amount: orderData.amount,
+          country: "ETH",
+          currency: "ETB",
+          transactionType: "SALE",
+          sucessUrl: "",
+          failureUrl: "",
+          channel: "API"
+        },
+        item_details: {
+          itemCount: orderData.item_count || "1",
+          itemValue: orderData.amount,
+          itemCategory: "General"
+        },
+        cust_details: {
+          customerName: orderData.customer_name || "",
+          emailId: orderData.email_id,
+          mobileNumber: orderData.mobile_no,
+          uniqueId: "",
+          isLoggedIn: "Y"
+        },
+        pg_details: {
+          pg_Id: orderData.pg_id || "",
+          paymode: orderData.paymode || "",
+          scheme_Id: orderData.scheme_id || "",
+          wallet_type: orderData.wallet_type || ""
+        },
+        bill_details: {
+          billAddress: orderData.bill_address || "",
+          billCity: orderData.bill_city || "",
+          billState: orderData.bill_state || "",
+          billCountry: orderData.bill_country || "",
+          billZip: orderData.bill_zip || ""
+        }
+      };
+    }
+    
+    /**
+     * Encrypt data using AES-256-CBC with the same parameters as other backends
+     */
+    async function encryptPaymentData(data) {
+      try {
+        // Convert data to JSON string
+        const jsonString = JSON.stringify(data);
+        
+        // Decode the Base64 encryption key to get the actual 32-byte key
+        const keyBytes = base64ToUint8Array(ENCRYPTION_KEY);
+        
+        // Convert IV string to Uint8Array
+        const ivBytes = new TextEncoder().encode(IV);
+        
+        // Import the key for AES-256-CBC
+        const cryptoKey = await crypto.subtle.importKey(
+          'raw',
+          keyBytes,
+          { name: 'AES-CBC' },
+          false,
+          ['encrypt']
+        );
+        
+        // Encrypt the data
+        const encrypted = await crypto.subtle.encrypt(
+          {
+            name: 'AES-CBC',
+            iv: ivBytes
+          },
+          cryptoKey,
+          new TextEncoder().encode(jsonString)
+        );
+        
+        // Convert to Base64
+        return btoa(String.fromCharCode(...new Uint8Array(encrypted)));
+        
+      } catch (error) {
+        console.error('Encryption error:', error);
+        throw new Error('Failed to encrypt payment data: ' + error.message);
+      }
+    }
+    
+    /**
+     * Call YagoutPay API directly
+     */
+    async function callYagoutPayAPI(encryptedData) {
+      console.log('Sending to YagoutPay:', encryptedData);
+      
+      const response = await fetch(YAGOUTPAY_API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(encryptedData)
+      });
+      
+      if (!response.ok) {
+        throw new Error(`YagoutPay API error: ${response.status} - ${response.statusText}`);
+      }
+      
+      const result = await response.json();
+      console.log('YagoutPay response:', result);
+      return result;
+    }
+    
+    /**
+     * Handle payment response
+     */
+    function handlePaymentResponse(result) {
+      console.log('YagoutPay Response:', result);
+      
+      if (result.status === 'Success') {
+        // Get form data for display
+        const orderData = collectFormData();
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        
+        // Calculate total amount
+        let totalAmount = 0;
+        cart.forEach(item => {
+          totalAmount += parseFloat(item.price) * item.quantity;
+        });
+        
+        // Create detailed success message
+        const successMessage = `
+          <div class="success-details">
+            <h3>🎉 Payment Successful!</h3>
+            <div class="order-info">
+              <p><strong>Order Number:</strong> ${orderData.order_no}</p>
+              <p><strong>Customer Name:</strong> ${orderData.customer_name}</p>
+              <p><strong>Email:</strong> ${orderData.email_id}</p>
+              <p><strong>Mobile:</strong> ${orderData.mobile_no}</p>
+              <p><strong>Amount Paid:</strong> ${totalAmount} birr</p>
+              <p><strong>Payment Method:</strong> ${orderData.wallet_type}</p>
+              <p><strong>Transaction ID:</strong> ${result.transactionId || 'N/A'}</p>
+              <p><strong>Date & Time:</strong> ${new Date().toLocaleString()}</p>
+            </div>
+            <div class="order-items-summary">
+              <h4>Items Ordered:</h4>
+              ${cart.map(item => `
+                <div class="order-item-summary">
+                  <span>${item.name} x${item.quantity}</span>
+                  <span>${(parseFloat(item.price) * item.quantity)} birr</span>
+                </div>
+              `).join('')}
+            </div>
+            <p class="thank-you">Thank you for your purchase! Your order has been confirmed.</p>
+          </div>
+        `;
+        
+        showMessage(successMessage, 'success');
+        
+        // Clear cart after successful payment
+        localStorage.removeItem('cart');
+        
+        // Update cart count in header
+        if (window.cart) {
+          window.cart.updateCartDisplay();
+        }
+        
+        // Optionally redirect to success page after 5 seconds
+        setTimeout(() => {
+          if (confirm('Would you like to continue shopping?')) {
+            window.location.href = 'index.html';
+          }
+        }, 5000);
+        
+      } else {
+        showMessage(`Payment failed: ${result.statusMessage || 'Unknown error'}`, 'error');
+      }
+    }
+    
+    /**
+     * Show/hide loading spinner
+     */
+    function showLoading(show) {
+      const spinner = document.getElementById('loadingSpinner');
+      const form = document.getElementById('paymentForm');
+      
+      if (show) {
+        spinner.style.display = 'block';
+        form.style.display = 'none';
+      } else {
+        spinner.style.display = 'none';
+        form.style.display = 'block';
+      }
+    }
+    
+    /**
+     * Show message
+     */
+    function showMessage(message, type) {
+      const container = document.getElementById('messageContainer');
+      const alertClass = type === 'success' ? 'success-message' : 'error-message';
+      
+      container.innerHTML = `
+        <div class="message ${alertClass}">
+          ${message}
+        </div>
+      `;
+    }
+    
+    /**
+     * Hide message
+     */
+    function hideMessage() {
+      document.getElementById('messageContainer').innerHTML = '';
+    }
+  </script>
+
+  <!--
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>

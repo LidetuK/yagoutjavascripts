@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate Payment Link - Yagout eCommerce</title>
+
+  <!--
+    - favicon
+  -->
+  <link rel="shortcut icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTj9TlaiAlKdEx-kROMoIrOH0Oe0oJpMjHu7g&s" type="image/x-icon">
+
+  <!--
+    - custom css link
+  -->
+  <link rel="stylesheet" href="./assets/css/style-prefix.css">
+  <link rel="stylesheet" href="./assets/css/checkout.css">
+
+  <!--
+    - google font link
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+</head>
+
+<body class="checkout-page">
+
+  <!--
+    - HEADER
+  -->
+
+  <header>
+
+    <div class="header-top">
+
+      <div class="container">
+
+        <ul class="header-social-container">
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-facebook"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-twitter"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-linkedin"></ion-icon>
+            </a>
+          </li>
+
+        </ul>
+
+        <div class="header-alert-news">
+          <p>
+            <b>Payment Link</b>
+            Generate and share a secure link
+          </p>
+        </div>
+
+        <div class="header-top-actions">
+
+          <a href="index.html" class="btn-primary" style="padding:.6rem 1rem;">⬅ Back to Shop</a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="header-main">
+
+      <div class="container">
+
+        <a href="index.html" class="header-logo">
+          <img src="./assets/images/logo/logo.svg" alt="Yagout" width="120" height="36">
+        </a>
+
+        <div class="header-search-container">
+
+          <input type="search" name="search" class="search-field" placeholder="Enter your product name...">
+
+          <button class="search-btn">
+            <ion-icon name="search-outline"></ion-icon>
+          </button>
+
+        </div>
+
+        <div class="header-user-actions">
+
+          <button class="action-btn">
+            <ion-icon name="person-outline"></ion-icon>
+          </button>
+
+          <button class="action-btn" data-cart-btn>
+            <ion-icon name="bag-handle-outline"></ion-icon>
+            <span class="count cart-count">0</span>
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!--
+    - MAIN
+  -->
+
+  <main>
+
+    <!--
+      - PAYMENT LINK SECTION
+    -->
+
+    <section class="checkout-section">
+
+      <div class="container">
+
+        <div class="checkout-container">
+
+          <div class="checkout-form-container">
+
+            <h2 class="checkout-title">Generate Payment Link</h2>
+
+            <form class="checkout-form" id="paymentLinkForm">
+
+              <!-- Link Details -->
+              <div class="form-section">
+                <h3 class="form-section-title">Customer & Order</h3>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="first_name">First Name *</label>
+                    <input type="text" id="first_name" name="first_name" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="last_name">Last Name *</label>
+                    <input type="text" id="last_name" name="last_name" required>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="email_id">Email</label>
+                    <input type="email" id="email_id" name="email_id" placeholder="optional">
+                  </div>
+                  <div class="form-group">
+                    <label for="mobile_no">Mobile Number *</label>
+                    <input type="text" id="mobile_no" name="mobile_no" required>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="amount">Amount (ETB) *</label>
+                    <input type="number" step="0.01" min="1" id="amount" name="amount" required>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="product">Product/Description *</label>
+                    <input type="text" id="product" name="product" placeholder="Premium Subscription" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="expiry_date">Expiry Date *</label>
+                    <input type="date" id="expiry_date" name="expiry_date" required>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="order_id">Order ID</label>
+                    <input type="text" id="order_id" name="order_id" placeholder="LINK_ORDER_...">
+                  </div>
+                  <div class="form-group">
+                    <label for="media_type">Media Type</label>
+                    <input type="text" id="media_type" name="media_type" value="API" readonly>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <h3 class="form-section-title">Redirect URLs</h3>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="success_url">Success URL</label>
+                    <input type="url" id="success_url" name="success_url" value="http://localhost:3000/success">
+                  </div>
+                  <div class="form-group">
+                    <label for="failure_url">Failure URL</label>
+                    <input type="url" id="failure_url" name="failure_url" value="http://localhost:3000/failure">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row" style="margin-top: 8px;">
+                <button type="button" id="generateLinkBtn" class="place-order-btn">Generate Payment Link</button>
+              </div>
+
+            </form>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="loading-container" style="display: none;">
+              <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Generating link...</p>
+              </div>
+            </div>
+
+            <!-- Result / Messages -->
+            <div id="messageContainer" class="message-container"></div>
+
+            <div id="linkResult" class="message-container"></div>
+
+          </div>
+
+          <div class="order-summary-container">
+            <div class="order-summary">
+              <h3 class="order-summary-title">Details</h3>
+              <p>Use this page to create a YagoutPay Payment Link. Share the link with your customer to complete payment.</p>
+              <div class="security-badges" style="margin-top:12px;">
+                <div class="security-badge">
+                  <ion-icon name="shield-checkmark-outline"></ion-icon>
+                  <span>Secure AES-256-CBC</span>
+                </div>
+                <div class="security-badge">
+                  <ion-icon name="lock-closed-outline"></ion-icon>
+                  <span>SSL Encrypted</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!--
+    - FOOTER
+  -->
+
+  <footer class="footer">
+
+    <div class="footer-bottom">
+
+      <div class="container">
+
+        <p class="copyright">
+          Copyright 2025 <a href="#" class="copyright-link">Yagout/a>. All Rights Reserved.
+        </p>
+
+        <img src="./assets/images/payment.png" alt="payment method" class="payment-img">
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!--
+    - custom js link
+  -->
+  <script src="./assets/js/script.js"></script>
+  <!-- CryptoJS for potential fallback (not used by default) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <script>
+    // Configuration
+    const MERCHANT_ID = '202508080001';
+    const ENCRYPTION_KEY = 'IG3CNW5uNrUO2mU2htUOWb9rgXCF7XMAXmL63d7wNZo='; // Base64 encoded
+    const IV = '0123456789abcdef'; // 16-byte IV
+    const YAGOUTPAY_LINK_API = 'https://uatcheckout.yagoutpay.com/ms-transaction-core-1-0/sdk/paymentByLinkResponse';
+
+    function base64ToUint8Array(base64) {
+      const binaryString = atob(base64);
+      const bytes = new Uint8Array(binaryString.length);
+      for (let i = 0; i < binaryString.length; i++) {
+        bytes[i] = binaryString.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    function uint8ToBase64(bytes) {
+      let binary = '';
+      const len = bytes.byteLength || bytes.length;
+      for (let i = 0; i < len; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary);
+    }
+
+    async function aesCbc(keyBase64, ivString, mode, data) {
+      const keyBytes = base64ToUint8Array(keyBase64);
+      const ivBytes = new TextEncoder().encode(ivString);
+
+      if (mode === 'encrypt') {
+        const cryptoKey = await crypto.subtle.importKey('raw', keyBytes, { name: 'AES-CBC' }, false, ['encrypt']);
+        const plaintext = typeof data === 'string' ? data : JSON.stringify(data);
+        const encrypted = await crypto.subtle.encrypt({ name: 'AES-CBC', iv: ivBytes }, cryptoKey, new TextEncoder().encode(plaintext));
+        return uint8ToBase64(new Uint8Array(encrypted));
+      }
+
+      if (mode === 'decrypt') {
+        const cryptoKey = await crypto.subtle.importKey('raw', keyBytes, { name: 'AES-CBC' }, false, ['decrypt']);
+        const cipherBytes = base64ToUint8Array(data);
+        const decrypted = await crypto.subtle.decrypt({ name: 'AES-CBC', iv: ivBytes }, cryptoKey, cipherBytes);
+        const text = new TextDecoder().decode(decrypted);
+        try { return JSON.parse(text); } catch (_) { return text; }
+      }
+
+      throw new Error('Invalid AES-CBC mode');
+    }
+
+    function showLoading(show) {
+      const spinner = document.getElementById('loadingSpinner');
+      const form = document.getElementById('paymentLinkForm');
+      if (show) { spinner.style.display = 'block'; form.style.display = 'none'; }
+      else { spinner.style.display = 'none'; form.style.display = 'block'; }
+    }
+
+    function showMessage(message, type) {
+      const container = document.getElementById('messageContainer');
+      const alertClass = type === 'success' ? 'success-message' : 'error-message';
+      container.innerHTML = `
+        <div class="message ${alertClass}">${message}</div>
+      `;
+    }
+
+    async function copyToClipboardText(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {}
+      try {
+        const el = document.createElement('textarea');
+        el.value = text;
+        el.setAttribute('readonly', '');
+        el.style.position = 'absolute';
+        el.style.left = '-9999px';
+        document.body.appendChild(el);
+        el.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(el);
+        return ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function showLink(linkUrl, meta, fallbackCopyText) {
+      const container = document.getElementById('linkResult');
+      const safeUrl = typeof linkUrl === 'string' ? linkUrl : '';
+      const copyValue = safeUrl || (typeof fallbackCopyText === 'string' ? fallbackCopyText : '');
+      const orderId = document.getElementById('order_id').value;
+      const copyId = 'copy_' + Date.now();
+      const hasSomethingToCopy = !!copyValue;
+      container.innerHTML = `
+        <div class="message success-message">
+          <h3 style="margin:0 0 8px;">Payment Link Generated</h3>
+          ${safeUrl ? `<p style=\"word-break:break-all; margin:0 0 8px;\"><a href=\"${safeUrl}\" target=\"_blank\" rel=\"noopener\">${safeUrl}</a></p>` : ''}
+          <button id="${copyId}" class="place-order-btn" type="button" style="padding:.5rem 1rem;" ${hasSomethingToCopy ? '' : 'disabled'}>${hasSomethingToCopy ? 'Copy Link' : 'No Link to Copy'}</button>
+          <div style="margin-top:8px; font-size:12px; opacity:.8;">Order: ${orderId}${meta ? ` • ${meta}` : ''}</div>
+        </div>
+      `;
+      const copyBtn = document.getElementById(copyId);
+      copyBtn?.addEventListener('click', async () => {
+        if (!hasSomethingToCopy) return;
+        const ok = await copyToClipboardText(copyValue);
+        if (ok) { copyBtn.textContent = 'Copied!'; setTimeout(() => copyBtn.textContent = 'Copy Link', 1500); }
+        else { copyBtn.textContent = 'Copy Failed'; setTimeout(() => copyBtn.textContent = 'Copy Link', 1500); }
+      });
+    }
+
+    function findUrlInAny(input) {
+      const text = typeof input === 'string' ? input : (() => { try { return JSON.stringify(input); } catch (_) { return ''; } })();
+      const match = text.match(/https?:\/\/[^\s"']+/i);
+      return match ? match[0] : '';
+    }
+
+    function buildLinkPayload() {
+      const orderId = document.getElementById('order_id').value;
+      const amount = document.getElementById('amount').value;
+      const email = document.getElementById('email_id').value || '';
+      const mobile = document.getElementById('mobile_no').value;
+      const expiry = document.getElementById('expiry_date').value;
+      const firstName = document.getElementById('first_name').value;
+      const lastName = document.getElementById('last_name').value;
+      const product = document.getElementById('product').value;
+      const dialCode = '+251';
+      const successUrl = document.getElementById('success_url').value || '';
+      const failureUrl = document.getElementById('failure_url').value || '';
+
+      return {
+        req_user_id: 'yagou381',
+        me_id: MERCHANT_ID,
+        amount: String(amount),
+        customer_email: email,
+        mobile_no: mobile,
+        expiry_date: expiry,
+        media_type: ['API'],
+        order_id: orderId,
+        first_name: firstName,
+        last_name: lastName,
+        product: product,
+        dial_code: dialCode,
+        failure_url: failureUrl,
+        success_url: successUrl,
+        country: 'ETH',
+        currency: 'ETB'
+      };
+    }
+
+    async function callYagoutPayLinkAPI(encryptedRequest) {
+      const response = await fetch(YAGOUTPAY_LINK_API, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'me_id': MERCHANT_ID
+        },
+        body: JSON.stringify({ request: encryptedRequest })
+      });
+
+      if (!response.ok) {
+        throw new Error(`YagoutPay API error: ${response.status} - ${response.statusText}`);
+      }
+
+      const contentType = response.headers.get('content-type') || '';
+      const text = await response.text();
+      try {
+        if (contentType.includes('application/json')) {
+          return JSON.parse(text);
+        }
+        const trimmed = text.trim();
+        if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+          return JSON.parse(trimmed);
+        }
+      } catch (_) {
+        // fall through to return raw text
+      }
+      return { response: text };
+    }
+
+    function initDefaults() {
+      const orderInput = document.getElementById('order_id');
+      orderInput.value = 'LINK_ORDER_' + Date.now();
+      const expiry = document.getElementById('expiry_date');
+      const now = new Date();
+      const plusDays = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+      const yyyy = plusDays.getFullYear();
+      const mm = String(plusDays.getMonth() + 1).padStart(2, '0');
+      const dd = String(plusDays.getDate()).padStart(2, '0');
+      expiry.min = `${yyyy}-${mm}-${dd}`; // today+7 as minimum
+      expiry.value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      initDefaults();
+      const btn = document.getElementById('generateLinkBtn');
+      btn.addEventListener('click', async function () {
+        try {
+          showMessage('', '');
+          document.getElementById('linkResult').innerHTML = '';
+          showLoading(true);
+
+          const payload = buildLinkPayload();
+          const encrypted = await aesCbc(ENCRYPTION_KEY, IV, 'encrypt', payload);
+          const apiResult = await callYagoutPayLinkAPI(encrypted);
+
+          // Try to interpret response
+          if (apiResult?.response) {
+            const resp = (apiResult.response || '').toString().trim();
+            const isBase64 = /^[A-Za-z0-9+/=]+$/.test(resp) && (resp.length % 4 === 0);
+            if (isBase64) {
+              const decrypted = await aesCbc(ENCRYPTION_KEY, IV, 'decrypt', resp);
+              const link = decrypted?.payment_link || decrypted?.pay_link || decrypted?.link || decrypted?.url || decrypted?.redirectUrl || findUrlInAny(decrypted) || '';
+              if (link) {
+                showLink(link, decrypted?.message || decrypted?.status || '', typeof decrypted === 'string' ? decrypted : JSON.stringify(decrypted));
+              } else {
+                showLink('', 'Link payload received but no URL found', typeof decrypted === 'string' ? decrypted : JSON.stringify(decrypted));
+              }
+            } else if (/^https?:\/\//i.test(resp)) {
+              showLink(resp, '', resp);
+            } else {
+              const possibleUrl = findUrlInAny(resp);
+              if (possibleUrl) {
+                showLink(possibleUrl, '', resp);
+              } else {
+                showLink('', 'Payment Link response received.', resp);
+              }
+            }
+          } else if (apiResult?.pay_link || apiResult?.payment_link || apiResult?.url || apiResult?.link) {
+            const link = apiResult.pay_link || apiResult.payment_link || apiResult.url || apiResult.link;
+            showLink(link, apiResult?.message || apiResult?.status || '', JSON.stringify(apiResult));
+          } else {
+            showMessage('Payment Link response received, check console for details.', 'success');
+            console.log('YagoutPay Link Response:', apiResult);
+          }
+
+        } catch (err) {
+          console.error('Payment Link error:', err);
+          showMessage('Error generating payment link: ' + (err?.message || err), 'error');
+        } finally {
+          showLoading(false);
+        }
+      });
+    });
+  </script>
+
+  <!--
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>
+
+
